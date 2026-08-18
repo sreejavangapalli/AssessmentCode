@@ -26,7 +26,7 @@ export class TaskForm implements OnChanges {
   /** Emits when the user cancels an in-progress edit. */
   @Output() cancelled = new EventEmitter<void>();
 
-  protected readonly taskForm = this.formBuilder.nonNullable.group({
+  readonly taskForm = this.formBuilder.nonNullable.group({
     title: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(80)]],
     description: ['', [Validators.maxLength(400)]],
     status: this.formBuilder.nonNullable.control<TaskStatus>('New', Validators.required),
