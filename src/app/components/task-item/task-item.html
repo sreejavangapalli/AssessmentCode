@@ -1,0 +1,32 @@
+<article class="task" [attr.data-status]="task.status">
+  <div class="task-top">
+    <span [class]="'badge ' + statusClass(task.status)">{{ task.status }}</span>
+    <time [attr.datetime]="task.createdAt">{{ task.createdAt | date: 'mediumDate' }}</time>
+  </div>
+
+  <h3>{{ task.title }}</h3>
+
+  @if (task.description) {
+    <p class="description">{{ task.description }}</p>
+  }
+
+  <div class="task-footer">
+    <label class="status-field">
+      <span>Status</span>
+      <select
+        [value]="task.status"
+        (change)="onStatusChange($event)"
+        [attr.aria-label]="'Update status for ' + task.title"
+      >
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </label>
+
+    <div class="actions">
+      <button type="button" class="ghost" (click)="onEdit()">Edit</button>
+      <button type="button" class="danger" (click)="onDelete()">Delete</button>
+    </div>
+  </div>
+</article>

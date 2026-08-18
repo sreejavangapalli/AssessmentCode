@@ -1,0 +1,65 @@
+<div class="page">
+  <header class="hero">
+    <p class="eyebrow">Angular coding exercise</p>
+    <h1>Simple to-do list</h1>
+    <p class="lede">
+      Add tasks, update their status, and keep everything in local storage. Each item is rendered by
+      a reusable task component.
+    </p>
+  </header>
+
+  <app-task-form
+    [taskToEdit]="editingTask()"
+    (saved)="onTaskSaved($event)"
+    (cancelled)="onEditCancelled()"
+  />
+
+  <section class="list-panel" aria-label="Task list">
+    <div class="list-header">
+      <div>
+        <h2>Tasks</h2>
+        <p>{{ visibleTasks().length }} shown of {{ tasks().length }} total</p>
+      </div>
+    </div>
+
+    <div class="filters" role="tablist" aria-label="Filter tasks by status">
+      @for (filter of filters; track filter) {
+        <button
+          type="button"
+          [class.active]="selectedFilter() === filter"
+          [attr.aria-pressed]="selectedFilter() === filter"
+          (click)="setFilter(filter)"
+        >
+          {{ filter }}
+          <span>{{ countFor(filter) }}</span>
+        </button>
+      }
+    </div>
+
+    @if (visibleTasks().length === 0) {
+      <div class="empty">
+        <h3>No tasks to show</h3>
+        <p>
+          {{
+            tasks().length === 0
+              ? 'Add a task with the form above to get started.'
+              : 'Nothing matches this status filter yet.'
+          }}
+        </p>
+      </div>
+    } @else {
+      <ul class="task-list">
+        @for (task of visibleTasks(); track task.id) {
+          <li>
+            <app-task-item
+              [task]="task"
+              (editRequested)="onEditRequested($event)"
+              (deleted)="onDeleted($event)"
+              (statusChanged)="onStatusChanged($event)"
+            />
+          </li>
+        }
+      </ul>
+    }
+  </section>
+</div>
