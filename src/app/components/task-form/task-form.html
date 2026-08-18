@@ -1,0 +1,67 @@
+<section class="form-card" [attr.aria-label]="isEditing ? 'Edit task' : 'Add a new task'">
+  <div class="form-header">
+    <h2>{{ isEditing ? 'Edit task' : 'Add a task' }}</h2>
+    <p>
+      {{
+        isEditing
+          ? 'Update the title, notes, or status, then save your changes.'
+          : 'New tasks start as New. You can change the status at any time.'
+      }}
+    </p>
+  </div>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="task-title">Title</label>
+      <input
+        id="task-title"
+        type="text"
+        formControlName="title"
+        maxlength="80"
+        autocomplete="off"
+        [attr.aria-invalid]="titleControl.invalid && (titleControl.touched || submitted)"
+      />
+      @if (titleControl.invalid && (titleControl.touched || submitted)) {
+        <p class="error" role="alert">
+          @if (titleControl.hasError('required')) {
+            A title is required.
+          } @else if (titleControl.hasError('minlength')) {
+            Use at least 2 characters.
+          }
+        </p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="task-description">Description <span class="optional">(optional)</span></label>
+      <textarea
+        id="task-description"
+        formControlName="description"
+        rows="3"
+        maxlength="400"
+        [attr.aria-invalid]="descriptionControl.invalid && (descriptionControl.touched || submitted)"
+      ></textarea>
+      @if (descriptionControl.hasError('maxlength') && (descriptionControl.touched || submitted)) {
+        <p class="error" role="alert">Keep the description under 400 characters.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="task-status">Status</label>
+      <select id="task-status" formControlName="status">
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="primary">
+        {{ isEditing ? 'Save changes' : 'Add task' }}
+      </button>
+      @if (isEditing) {
+        <button type="button" class="secondary" (click)="onCancel()">Cancel</button>
+      }
+    </div>
+  </form>
+</section>
